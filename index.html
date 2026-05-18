@@ -250,7 +250,13 @@ function updateProg() {
   }
 }
 
-function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }
+let isComposing = false;
+document.addEventListener('DOMContentLoaded', () => {
+  const ta = document.getElementById('userInput');
+  ta.addEventListener('compositionstart', () => { isComposing = true; });
+  ta.addEventListener('compositionend', () => { isComposing = false; });
+});
+function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !isComposing) { e.preventDefault(); sendMsg(); } }
 
 async function sendMsg() {
   const inp = document.getElementById('userInput');
